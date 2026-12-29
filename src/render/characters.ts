@@ -31,9 +31,12 @@ export interface CharacterDef {
   readonly hud: HudPalette;
   /** Still being built: only offered in solo testing, not in versus. */
   readonly soloOnly?: boolean;
+  /** Temporarily withdrawn: can't be picked in any mode, by key or URL (see "Locked characters" in the README). */
+  readonly locked?: boolean;
 }
 
-export const CHARACTERS: readonly CharacterDef[] = [
+/** Every character in the codebase, locked ones included. The game itself only uses CHARACTERS, below. */
+const ALL_CHARACTERS: readonly CharacterDef[] = [
   {
     id: 'maroon',
     name: 'FLASH',
@@ -56,6 +59,7 @@ export const CHARACTERS: readonly CharacterDef[] = [
     // Fights with fluid instead of energy: a sticky white goo ball and a gushing stream (see
     // gooView.ts). His super, Goon Fall, raises a colossus of goo that rains goo balls (colossusView.ts).
     id: 'gooner',
+    locked: true,
     name: 'GOONER',
     sheet: 'fighters/gooner.json',
     energy: 'goo',
@@ -68,6 +72,7 @@ export const CHARACTERS: readonly CharacterDef[] = [
     // (see soundView.ts). He shields behind his curled-up tail. His super, Nutmare, sends the
     // opponent into a dream full of squirrels (dream.ts, dreamView.ts).
     id: 'tkurii',
+    locked: true,
     name: 'TKURII',
     sheet: 'fighters/tkurii.json',
     energy: 'sound',
@@ -76,3 +81,6 @@ export const CHARACTERS: readonly CharacterDef[] = [
     hud: { fill: 0xe0832f, dim: 0x8a4a1c, hot: 0xffe6c4, trough: 0x24150b },
   },
 ];
+
+/** The characters players can pick, in versus and solo testing alike. */
+export const CHARACTERS: readonly CharacterDef[] = ALL_CHARACTERS.filter((c) => !c.locked);

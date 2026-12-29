@@ -60,9 +60,9 @@ Ducking slips under blasts and beams (except TKURII's, see below) but kicks stil
 everything but drains the guard meter (blocked hits, and slowly just holding it); an empty guard
 breaks and leaves you stunned, and the shield can't go back up until the guard refills past the notch.
 
-Pick characters before the fight: C cycles P1 (FLASH, VOLT, GOONER, TKURII), M cycles P2. Once
+Pick characters before the fight: C cycles P1 (FLASH, VOLT), M cycles P2. Once
 anyone presses a fight key the picks are locked until the next round. They are kept in the URL
-(`?p1=maroon&p2=navy`, also `gooner` and `tkurii`), so a reload keeps them. In solo testing the super meter
+(`?p1=maroon&p2=navy`), so a reload keeps them. In solo testing the super meter
 refills on its own. H toggles the controls strip.
 
 **GOONER** fights with fluid instead of energy (`render/gooView.ts`): his blast is a jiggling ball of
@@ -72,8 +72,8 @@ sprays where it hits; goo lands as puddles and hit fighters drip for a while. Hi
 holographic cross (white-gold, scanlines, halo and rays, the odd glitch). His super is Goon Fall
 (`render/colossusView.ts`).
 
-The **Test character solo** button at the top (or `?solo=<id>`, e.g. `?solo=gooner`) puts P1's
-current character alone on the stage on P1's keys; C cycles through every character at any time,
+The **Test character solo** button at the top (or `?solo=<id>`, e.g. `?solo=navy`) puts P1's
+current character alone on the stage on P1's keys; C cycles through every unlocked character at any time,
 even mid-fight, so any of them can be tested. **Back to versus** returns to the match.
 
 **TKURII**, a squirrel-tailed brawler, fights with sound (`render/soundView.ts`): rings of it gather in his hands, his
@@ -85,6 +85,17 @@ and the beam carries on over them. His shield is his own tail: he hunches behind
 of him, and blocked hits knock tufts of fur off it (a guard break bursts it open). His super is
 Nutmare (above). His duck and slide (skid) poses come from their own sheet, his shield stance from
 another; the dream's squirrels are built from their own sheet into `critters/`.
+
+## Locked characters
+
+**GOONER** (`gooner`) and **TKURII** (`tkurii`) are temporarily locked: nobody can pick them in versus
+or solo testing, whether with C / M or through the URL (`?p1=`, `?p2=`, `?solo=`; a locked id falls
+back as an unknown one does). All their code, moves, supers, art and sprite builds are kept for
+future use, and the descriptions of them in this README still hold for when they return.
+
+The lock is `locked: true` on their entries in `src/render/characters.ts`; `CHARACTERS`, the roster
+the game uses, leaves out locked entries. To bring one back, delete that line (and update this
+section and the pick lists above). To lock another, add it. Keep at least one character unlocked.
 
 ## Asset pipeline
 
