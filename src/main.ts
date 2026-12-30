@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 import { Application, Assets, Container, type Spritesheet, type Texture } from 'pixi.js';
 import { LocalSession } from './game/localSession';
 import { KeyboardInput, PLAYER_BINDINGS } from './input/keyboard';
@@ -190,6 +191,9 @@ function addModeButton(solo: boolean, soloPick: () => string): void {
   });
   document.body.appendChild(button);
 }
+
+// Vercel Web Analytics: page views, once deployed (in dev it only logs to the console).
+inject();
 
 main().catch((err) => {
   console.error(err);
