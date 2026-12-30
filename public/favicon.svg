@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- V for Valley Fighter: FLASH's fire on the left, VOLT's lightning on the right, clashing at the point. -->
+  <defs>
+    <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4a1c"/>
+      <stop offset="1" stop-color="#ffc64a"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d9bff"/>
+      <stop offset="1" stop-color="#b5e4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#150d1c"/>
+  <path fill="url(#fire)" d="M5 20C9 19 10 14 9 7C15 9 18 13 19 18C21 16 22 13 21 10C27 17 25 25 28 32L32 42V58C22 52 11 38 5 20Z"/>
+  <path fill="url(#bolt)" d="M44 6H60L50 24H58L32 58V42L38 30H33Z"/>
+  <path fill="#fff" d="M32 36L35 46L43 49L35 52L32 62L29 52L21 49L29 46Z"/>
+</svg>
